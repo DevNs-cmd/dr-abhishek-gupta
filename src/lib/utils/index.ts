@@ -32,7 +32,9 @@ export function searchNotes(notes: Note[], query: string): Note[] {
       note.topic.toLowerCase().includes(q) ||
       note.subject.toLowerCase().includes(q) ||
       note.unit.toLowerCase().includes(q) ||
-      note.keywords.some((k) => k.toLowerCase().includes(q))
+      note.keywords.some((k) => k.toLowerCase().includes(q)) ||
+      (note.outline?.some((item) => item.toLowerCase().includes(q)) ?? false) ||
+      (note.keyPoints?.some((point) => point.toLowerCase().includes(q)) ?? false)
   );
 }
 
@@ -54,9 +56,28 @@ export function filterAndSearchNotes(
 }
 
 export function getRelatedNotes(notes: Note[], currentId: string, subject: string): Note[] {
+  const current = notes.find((n) => n.id === currentId);
+  const currentKeywords = new Set((current?.keywords ?? []).map((k) => k.toLowerCase()));
+
   return notes
-    .filter((n) => n.id !== currentId && n.subject === subject && n.isPublished)
-    .slice(0, 3);
+    .filter((n) => n.id !== currentId && n.isPublished)
+    .map((n) => {
+      let score = n.subject === subject ? 10 : 0;
+      if (current && n.unitNumber === current.unitNumber && n.subject === subject) {
+        score += 3;
+      }
+      for (const kw of n.keywords) {
+        if (currentKeywords.has(kw.toLowerCase())) score += 2;
+      }
+      return { note: n, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return new Date(b.note.publishedAt).getTime() - new Date(a.note.publishedAt).getTime();
+    })
+    .slice(0, 3)
+    .map((item) => item.note);
 }
 
 // ─── Lectures helpers ─────────────────────────────────────────────────────────

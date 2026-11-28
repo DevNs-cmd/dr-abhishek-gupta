@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Video, Award, GraduationCap, CheckCircle2 } from "lucide-react";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/about/AboutSection";
-import { NoteCard } from "@/components/notes/NoteCard";
+import { NotesSlider } from "@/components/notes/NotesSlider";
 import { LectureCard } from "@/components/lectures/LectureCard";
 import { professor } from "@/lib/data/professor";
 import { notes } from "@/lib/data/notes";
@@ -10,7 +10,9 @@ import { lectures } from "@/lib/data/lectures";
 import { publications } from "@/lib/data/research";
 
 export default function HomePage() {
-  const featuredNotes = notes.slice(0, 3);
+  const featuredNotes = [...notes].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
   const featuredLectures = lectures.slice(0, 3);
   const mainPublication = publications[0];
 
@@ -50,11 +52,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredNotes.map((note) => (
-            <NoteCard key={note.id} note={note} />
-          ))}
-        </div>
+        <NotesSlider notes={featuredNotes} />
       </section>
 
       {/* Featured Video Lectures Section */}

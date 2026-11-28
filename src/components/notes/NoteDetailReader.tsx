@@ -84,7 +84,7 @@ export function NoteDetailReader({ note }: NoteDetailReaderProps) {
           </button>
 
           <a
-            href={note.fileUrl || `/notes/${note.slug}.pdf`}
+            href={note.downloadUrl || note.fileUrl || `/notes/${note.slug}.pdf`}
             download
             target="_blank"
             rel="noopener noreferrer"
@@ -120,7 +120,7 @@ export function NoteDetailReader({ note }: NoteDetailReaderProps) {
                   </span>
                 </div>
                 <a
-                  href={note.fileUrl || `/notes/${note.slug}.pdf`}
+                  href={note.downloadUrl || note.fileUrl || `/notes/${note.slug}.pdf`}
                   download
                   target="_blank"
                   rel="noopener noreferrer"
