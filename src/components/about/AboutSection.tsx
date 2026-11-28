@@ -68,6 +68,7 @@ const expertiseColors: Record<string, string> = {
 
 export function AboutSection({ professor }: AboutSectionProps) {
   const [showMore, setShowMore] = useState(false);
+  const [showAllDisciplines, setShowAllDisciplines] = useState(false);
 
   // Desktop shows 4 roles; mobile hides roles beyond index 2 via CSS (hidden sm:flex)
   const mobileInitialCount = 2;
@@ -220,96 +221,178 @@ export function AboutSection({ professor }: AboutSectionProps) {
               </span>
 
               <h3 className="text-xl font-bold text-zinc-900 tracking-tight mb-1.5">Core Disciplines</h3>
-              <p className="text-zinc-500 text-[0.84rem] mb-5 leading-relaxed">
+              <p className="text-zinc-500 text-[0.84rem] mb-4 leading-relaxed">
                 Domains taught, researched, and mentored by Dr. Abhishek Gupta.
               </p>
 
-              <div className="space-y-2 flex-1">
-                {professor.expertise.map((domain) => (
-                  <div
-                    key={domain.id}
-                    className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl border border-zinc-100 bg-zinc-50/60 hover:bg-white hover:border-zinc-200 transition-all duration-200 cursor-default"
-                  >
-                    <span
-                      className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                      style={{ background: domain.color }}
-                    />
-                    <span className="font-semibold text-zinc-900 text-[0.84rem] flex-1">
-                      {domain.name}
-                    </span>
-                    <span
-                      className={`text-[0.68rem] font-semibold px-2 py-0.5 rounded-full border ${
-                        expertiseColors[domain.name] ?? "bg-zinc-50 text-zinc-600 border-zinc-200"
-                      }`}
-                    >
-                      {domain.category === "programming" && "Programming"}
-                      {domain.category === "database" && "Database"}
-                      {domain.category === "iot" && "IoT"}
-                      {domain.category === "analytics" && "Analytics"}
-                      {domain.category === "cs" && "Core CS"}
-                    </span>
+              {/* Compact Pill View (Default) vs Detailed List (Read More) */}
+              {!showAllDisciplines ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2">
+                    {professor.expertise.map((domain) => (
+                      <span
+                        key={domain.id}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200/80 bg-white/80 text-zinc-800 text-xs font-semibold shadow-2xs"
+                      >
+                        <span
+                          className="w-2 h-2 rounded-full flex-shrink-0"
+                          style={{ background: domain.color }}
+                        />
+                        {domain.name}
+                      </span>
+                    ))}
                   </div>
-                ))}
-              </div>
 
-              {/* Verified Education & Affiliation stamps */}
-              <div className="mt-5 pt-4 border-t border-zinc-100 space-y-2.5">
-                <div className="flex items-start gap-2.5 bg-zinc-50 rounded-xl p-2.5 border border-zinc-200/80">
-                  <GraduationCap size={17} className="text-indigo-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-zinc-900 text-[0.8rem] leading-tight">
-                      M.Tech (CSE) &bull; Arni University
-                    </p>
-                    <p className="text-zinc-500 text-[0.7rem] mt-0.5">
-                      MCA (CS) &bull; Dr. A.P.J. Abdul Kalam Technical University (AKTU)
-                    </p>
+                  {/* Compact Education & Profile Links Summary */}
+                  <div className="pt-3.5 border-t border-zinc-100 space-y-2.5">
+                    <div className="flex items-center gap-2 text-xs text-zinc-700 font-semibold">
+                      <GraduationCap size={15} className="text-indigo-600 shrink-0" />
+                      <span className="truncate">M.Tech (CSE) &bull; MCA (CS)</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <a
+                        href="https://orcid.org/0009-0000-9701-246X"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[0.7rem] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100 transition-colors"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                        ORCID ↗
+                      </a>
+                      <a
+                        href="https://www.youtube.com/@CodecraftGen"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[0.7rem] font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-800 border border-red-200/70 hover:bg-red-100 transition-colors"
+                      >
+                        <YouTubeIcon className="w-3 h-3 text-red-600" />
+                        YouTube ↗
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/dr-abhishek-gupta-80620720/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[0.7rem] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200/70 hover:bg-blue-100 transition-colors"
+                      >
+                        <LinkedInIcon className="w-3 h-3 text-blue-600" />
+                        LinkedIn ↗
+                      </a>
+                    </div>
                   </div>
                 </div>
+              ) : (
+                <>
+                  <div className="space-y-2 flex-1">
+                    {professor.expertise.map((domain) => (
+                      <div
+                        key={domain.id}
+                        className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl border border-zinc-100 bg-zinc-50/60 hover:bg-white hover:border-zinc-200 transition-all duration-200 cursor-default"
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                          style={{ background: domain.color }}
+                        />
+                        <span className="font-semibold text-zinc-900 text-[0.84rem] flex-1">
+                          {domain.name}
+                        </span>
+                        <span
+                          className={`text-[0.68rem] font-semibold px-2 py-0.5 rounded-full border ${
+                            expertiseColors[domain.name] ?? "bg-zinc-50 text-zinc-600 border-zinc-200"
+                          }`}
+                        >
+                          {domain.category === "programming" && "Programming"}
+                          {domain.category === "database" && "Database"}
+                          {domain.category === "iot" && "IoT"}
+                          {domain.category === "analytics" && "Analytics"}
+                          {domain.category === "cs" && "Core CS"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
 
-                <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-emerald-50/60 border border-emerald-200/70 text-[0.72rem]">
-                  <span className="font-semibold text-emerald-900 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                    ORCID: 0009-0000-9701-246X
-                  </span>
-                  <a
-                    href="https://orcid.org/0009-0000-9701-246X"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-emerald-700 hover:text-emerald-900 hover:underline"
-                  >
-                    Verify ↗
-                  </a>
-                </div>
+                  {/* Verified Education & Affiliation stamps */}
+                  <div className="mt-5 pt-4 border-t border-zinc-100 space-y-2.5">
+                    <div className="flex items-start gap-2.5 bg-zinc-50 rounded-xl p-2.5 border border-zinc-200/80">
+                      <GraduationCap size={17} className="text-indigo-600 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold text-zinc-900 text-[0.8rem] leading-tight">
+                          M.Tech (CSE) &bull; Arni University
+                        </p>
+                        <p className="text-zinc-500 text-[0.7rem] mt-0.5">
+                          MCA (CS) &bull; Dr. A.P.J. Abdul Kalam Technical University (AKTU)
+                        </p>
+                      </div>
+                    </div>
 
-                <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-red-50/60 border border-red-200/70 text-[0.72rem]">
-                  <span className="font-semibold text-red-900 flex items-center gap-1.5">
-                    <YouTubeIcon className="w-3.5 h-3.5 text-red-600" />
-                    YouTube Channel
-                  </span>
-                  <a
-                    href="https://www.youtube.com/@CodecraftGen"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-red-700 hover:text-red-900 hover:underline"
-                  >
-                    @CodecraftGen ↗
-                  </a>
-                </div>
+                    <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-emerald-50/60 border border-emerald-200/70 text-[0.72rem]">
+                      <span className="font-semibold text-emerald-900 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                        ORCID: 0009-0000-9701-246X
+                      </span>
+                      <a
+                        href="https://orcid.org/0009-0000-9701-246X"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-emerald-700 hover:text-emerald-900 hover:underline"
+                      >
+                        Verify ↗
+                      </a>
+                    </div>
 
-                <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-blue-50/60 border border-blue-200/70 text-[0.72rem]">
-                  <span className="font-semibold text-blue-900 flex items-center gap-1.5">
-                    <LinkedInIcon className="w-3.5 h-3.5 text-blue-600" />
-                    LinkedIn Profile
-                  </span>
-                  <a
-                    href="https://www.linkedin.com/in/dr-abhishek-gupta-80620720/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-blue-700 hover:text-blue-900 hover:underline"
-                  >
-                    Dr. Abhishek Gupta ↗
-                  </a>
-                </div>
+                    <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-red-50/60 border border-red-200/70 text-[0.72rem]">
+                      <span className="font-semibold text-red-900 flex items-center gap-1.5">
+                        <YouTubeIcon className="w-3.5 h-3.5 text-red-600" />
+                        YouTube Channel
+                      </span>
+                      <a
+                        href="https://www.youtube.com/@CodecraftGen"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-red-700 hover:text-red-900 hover:underline"
+                      >
+                        @CodecraftGen ↗
+                      </a>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-blue-50/60 border border-blue-200/70 text-[0.72rem]">
+                      <span className="font-semibold text-blue-900 flex items-center gap-1.5">
+                        <LinkedInIcon className="w-3.5 h-3.5 text-blue-600" />
+                        LinkedIn Profile
+                      </span>
+                      <a
+                        href="https://www.linkedin.com/in/dr-abhishek-gupta-80620720/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-blue-700 hover:text-blue-900 hover:underline"
+                      >
+                        Dr. Abhishek Gupta ↗
+                      </a>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Read More / Show Less Toggle */}
+              <div className="mt-4 pt-3 border-t border-zinc-100">
+                <button
+                  type="button"
+                  onClick={() => setShowAllDisciplines((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
+                  aria-expanded={showAllDisciplines}
+                >
+                  {showAllDisciplines ? (
+                    <>
+                      <span>Show Less</span>
+                      <ChevronUp size={14} />
+                    </>
+                  ) : (
+                    <>
+                      <span>Read More</span>
+                      <ChevronDown size={14} />
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           </motion.div>

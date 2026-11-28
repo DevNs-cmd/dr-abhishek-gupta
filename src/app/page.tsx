@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Video, Award, GraduationCap, CheckCircle2 } from 
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/about/AboutSection";
 import { NotesSlider } from "@/components/notes/NotesSlider";
-import { LectureCard } from "@/components/lectures/LectureCard";
+import { LecturesSlider } from "@/components/lectures/LecturesSlider";
 import { professor } from "@/lib/data/professor";
 import { notes } from "@/lib/data/notes";
 import { lectures } from "@/lib/data/lectures";
@@ -13,7 +13,7 @@ export default function HomePage() {
   const featuredNotes = [...notes].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
-  const featuredLectures = lectures.slice(0, 3);
+  const featuredLectures = lectures;
   const mainPublication = publications[0];
 
   return (
@@ -83,11 +83,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredLectures.map((lecture) => (
-            <LectureCard key={lecture.id} lecture={lecture} />
-          ))}
-        </div>
+        <LecturesSlider lectures={featuredLectures} />
       </section>
 
       {/* Research Spotlight Section */}
