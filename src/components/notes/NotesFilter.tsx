@@ -32,6 +32,7 @@ interface NotesFilterProps {
 }
 
 const QUICK_TOPIC_SUGGESTIONS = [
+  "Computer Networks",
   "NumPy",
   "File Handling",
   "Operating System",

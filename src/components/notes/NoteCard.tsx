@@ -27,6 +27,12 @@ const subjectAccents: Record<string, { bar: string; iconBg: string; iconText: st
     iconText: "text-sky-600",
     glow: "group-hover:border-sky-200/80",
   },
+  "Computer Networks": {
+    bar: "from-cyan-500 via-teal-500 to-blue-500",
+    iconBg: "bg-cyan-500/10 border-cyan-500/20",
+    iconText: "text-cyan-600",
+    glow: "group-hover:border-cyan-200/80",
+  },
   DBMS: {
     bar: "from-amber-500 via-orange-500 to-rose-500",
     iconBg: "bg-amber-500/10 border-amber-500/20",

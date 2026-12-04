@@ -168,6 +168,7 @@ export const subjectColors: Record<string, { bg: string; text: string; border: s
   "C++":              { bg: "bg-red-50",      text: "text-red-700",      border: "border-red-200"     },
   "Power BI":         { bg: "bg-yellow-50",   text: "text-yellow-700",   border: "border-yellow-200"  },
   "Computer Science":  { bg: "bg-blue-50",     text: "text-blue-700",     border: "border-blue-200"    },
+  "Computer Networks": { bg: "bg-cyan-50",     text: "text-cyan-700",     border: "border-cyan-200"    },
   Career:             { bg: "bg-slate-50",    text: "text-slate-700",    border: "border-slate-200"   },
 };
 
